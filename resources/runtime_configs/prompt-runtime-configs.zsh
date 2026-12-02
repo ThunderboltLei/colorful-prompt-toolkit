@@ -26,3 +26,6 @@ source $MY_COLORFUL_PROMPT_ROOT_PATH/resources/runtime_configs/configs/prompt-ho
 
 # 加载 nodejs 命令
 source $MY_COLORFUL_PROMPT_ROOT_PATH/resources/runtime_configs/configs/prompt-nodejs.zsh
+
+# 加载 rust 命令
+source $MY_COLORFUL_PROMPT_ROOT_PATH/resources/runtime_configs/configs/prompt-rust.zsh
