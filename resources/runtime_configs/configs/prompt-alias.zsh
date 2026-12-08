@@ -18,4 +18,4 @@ local _CPT_SHELL_SCRIPTS_PATH="/Users/raymondlei/Studios/developments/workspace/
 alias cpt.macos-autoupdate-scrip='zsh $_CPT_SHELL_SCRIPTS_PATH/git/macos_auto_update_script.zsh'
 alias cpt.macos-github-repository-synced-toolkit='$_CPT_SHELL_SCRIPTS_PATH/git/macos_github_repository_synced_toolkit.sh'
 
-alias cpt.subl="'/Applications/Sublime Text.app/Contents/MacOS/sublime_text'"
+alias cpt.subl="/Applications/Sublime\ Text.app/Contents/MacOS/sublime_text"
