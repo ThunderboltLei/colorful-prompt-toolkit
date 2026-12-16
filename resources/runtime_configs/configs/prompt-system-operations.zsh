@@ -78,3 +78,11 @@ _cpt_list() {
     } 2>/dev/null | grep -v '^total'
 }
 
+# 需要两个参数:
+# 1 为颜色, 2 为要输出的语句
+# 定义颜色输出函数
+_print_color() {
+    local color_code=$1
+    local message=$2
+    echo -e "\n\033[${color_code}m${message}\033[0m"
+}

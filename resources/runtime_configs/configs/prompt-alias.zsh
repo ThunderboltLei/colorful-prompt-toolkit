@@ -12,14 +12,21 @@ alias cpt.conda-c='conda clean -t -y && conda clean --packages -y'
 
 alias cpt.log-erase='{
     LOG="/var/db/diagnostics"
-    printf "${GREEN} >>> ${RED}${BOLD} Cleaning $LOG : ${RESET}\n"
+    _print_color "31" ">>> Cleaning $LOG <<<"
     if du -sm $LOG | awk "{exit !(\$1>1)}"; then
+        _print_color "35" ">>>>> Before cleaning:"
+        du -sh $LOG
+        _print_color "35" ">>>>> Cleaning:"
         sudo log erase --all
+        _print_color "35" ">>>>> After cleaning:"
         du -sh $LOG
         printf " 🔔 目录大于1M，是否打开？(Y/y 打开): "
         read -r ans
         case "$ans" in
-            Y|y) open /var/db/diagnostics ;;
+            Y|y) {
+                open $LOG
+                printf " $E_GREEN_APPLE 打开文件夹进行操作……"
+            };;
             *)   echo " ❌ 不打开" ;;
         esac
     else
