@@ -42,15 +42,15 @@ cpt.log-erase() {
         _print_color "35" ">>>>> After cleaning:"
         du -sh "$LOG"
 
-        printf " 🔔 The current directory's storage capacity is greater than 1M. Open it? (Y/y to open):"
+        printf " 🔔 The current directory's storage capacity is greater than 1M. Open it? (Y/y to open): "
         read -r ans
         case "$ans" in
             Y|y)
                 open "$LOG"
-                printf " $E_GREEN_APPLE You have opened the folder to perform operations..."
+                printf " $E_GREEN_APPLE You have opened the folder to perform operations...\n"
                 ;;
             *)
-                printf " $E_RED_APPLE Abort operations!"
+                printf " $E_RED_APPLE Abort operations!\n"
                 ;;
         esac
     else
