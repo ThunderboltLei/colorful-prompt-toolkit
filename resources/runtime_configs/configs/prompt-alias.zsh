@@ -8,7 +8,24 @@ alias cpt.ll=_cpt_list
 #alias history-c='clear && history -p'
 alias cpt.brew-c=_cpt_brew_reset_update_lock
 alias cpt.conda-c='conda clean -t -y && conda clean --packages -y'
-alias cpt.log-erase='du -sh /var/db/diagnostics && sudo log erase --all && du -sh /var/db/diagnostics'
+# alias cpt.log-erase='du -sm /var/db/diagnostics | awk "{exit !(\$1>1)}" && { sudo log erase --all; du -sh /var/db/diagnostics; printf " 🔔 目录大于1M，是否打开？(Y/y 打开): "; read -r ans; case "$ans" in Y|y) open /var/db/diagnostics;; *) echo " $RIGHT 不打开";; esac; } || du -sh /var/db/diagnostics'
+
+alias cpt.log-erase='{
+    LOG="/var/db/diagnostics"
+    printf "${GREEN} >>> ${RED}${BOLD} Cleaning $LOG : ${RESET}\n"
+    if du -sm $LOG | awk "{exit !(\$1>1)}"; then
+        sudo log erase --all
+        du -sh $LOG
+        printf " 🔔 目录大于1M，是否打开？(Y/y 打开): "
+        read -r ans
+        case "$ans" in
+            Y|y) open /var/db/diagnostics ;;
+            *)   echo " ❌ 不打开" ;;
+        esac
+    else
+        du -sh /var/db/diagnostics
+    fi
+}'
 
 # alias scripts
 local _CPT_APACHE_COMPONETS_PATH="/Users/raymondlei/Studios/developments/workspace/thunderboltlei/apache"
