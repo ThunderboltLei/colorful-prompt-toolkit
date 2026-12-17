@@ -42,15 +42,26 @@ cpt.log-erase() {
         _print_color "35" ">>>>> After cleaning:"
         du -sh "$LOG"
 
-        printf " 🔔 The current directory's storage capacity is greater than 1M. Open it? (Y/y to open): "
+        printf " 🔔 Display the process that generated the most logs in the last 5 minutes? [Yes/Y to open]:"
         read -r ans
-        case "$ans" in
-            Y|y)
+        case "${ans:l}" in
+            yes|y)
+                log stats --last 5m
+                ;;
+            *)
+                printf " $E_RED_APPLE Abort displaying!\n"
+                ;;
+        esac
+
+        printf " 🔔 The current directory's storage capacity is greater than 1M. Open it? [Yes/Y to open]: "
+        read -r ans
+        case "$ans:l" in
+            yes|y)
                 open "$LOG"
                 printf " $E_GREEN_APPLE You have opened the folder to perform operations...\n"
                 ;;
             *)
-                printf " $E_RED_APPLE Abort operations!\n"
+                printf " $E_RED_APPLE Abort operation!\n"
                 ;;
         esac
     else
