@@ -15,7 +15,7 @@ local _CPT_APACHE_COMPONETS_PATH="/Users/raymondlei/Studios/developments/workspa
 alias cpt.git-apache-script='$_CPT_APACHE_COMPONETS_PATH/_git_apache.sh'
 
 local _CPT_SHELL_SCRIPTS_PATH="/Users/raymondlei/Studios/developments/workspace/thunderboltlei/X-Projects/shell"
-alias cpt.macos-autoupdate-scrip='zsh $_CPT_SHELL_SCRIPTS_PATH/git/macos_auto_update_script.zsh'
+alias cpt.macos-autoupdate-script='zsh $_CPT_SHELL_SCRIPTS_PATH/git/macos_auto_update_script.zsh'
 alias cpt.macos-github-repository-synced-toolkit='$_CPT_SHELL_SCRIPTS_PATH/git/macos_github_repository_synced_toolkit.sh'
 
 # alias cpt.subl="/Applications/Sublime\ Text.app/Contents/MacOS/sublime_text"
